@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MapMyCampus | Home</title>
+  <link rel="stylesheet" href="home-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo"><i class="fa-solid fa-map-location-dot"></i> MapMyCampus</div>
+    <button id="logoutBtn" class="btn-logout">Logout</button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Welcome to MapMyCampus 👋</h1>
+    <p>Navigate, explore, and make the most of your campus experience with ease.</p>
+  </section>
+
+  <!-- Shortcuts -->
+  <section class="shortcuts">
+    <button id="openLibrary" class="shortcut-btn"><i class="fa-solid fa-book"></i> Library Info</button>
+    <button id="openLabs" class="shortcut-btn"><i class="fa-solid fa-flask"></i> Labs Info</button>
+  </section>
+
+  <!-- Search -->
+  <section class="search-section">
+    <input type="text" id="roomSearch" placeholder="Search rooms, labs, or classes...">
+  </section>
+
+  <!-- Route Selection -->
+  <section class="route-search">
+    <h2>Find Route Between Locations</h2>
+    <select id="fromSelect"></select>
+    <select id="toSelect"></select>
+    <button id="routeBtn">Show Route</button>
+    <p id="routeOutput"></p>
+  </section>
+
+  <!-- Features (Buildings + Rooms) -->
+  <section class="features" id="features">
+    <!-- Dynamically filled by home.js -->
+  </section>
+
+  <!-- Campus Map -->
+  <section class="map-section">
+    <h2>Campus Map</h2>
+    <svg id="campusMap" width="800" height="600">
+      <!-- Buildings -->
+      <rect id="Building1" x="50" y="50" width="100" height="80" fill="#3498db"/>
+      <text x="60" y="100" fill="white">B1</text>
+
+      <rect id="Building2" x="250" y="50" width="100" height="80" fill="#2ecc71"/>
+      <text x="260" y="100" fill="white">B2</text>
+
+      <rect id="Building3" x="150" y="200" width="100" height="80" fill="#e74c3c"/>
+      <text x="160" y="250" fill="white">B3</text>
+
+      <!-- Paths -->
+      <line id="line-Building1-Building2" x1="150" y1="90" x2="250" y2="90" stroke="gray" stroke-width="5"/>
+      <line id="line-Building1-Building3" x1="100" y1="130" x2="150" y2="200" stroke="gray" stroke-width="5"/>
+      <line id="line-Building2-Building3" x1="300" y1="90" x2="200" y2="200" stroke="gray" stroke-width="5"/>
+    </svg>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    &copy; 2025 MapMyCampus. All rights reserved.
+  </footer>
+
+  <!-- Modals -->
+  <div id="libraryModal" class="modal">
+    <div class="modal-content">
+      <span class="close" data-close="libraryModal">&times;</span>
+      <h2>📖 Library Information</h2>
+      <ul>
+        <li>Located in <b>Building 2</b>, Third Floor Section</li>
+        <li>Open: Monday – Friday, 9:00 AM – 6:00 PM</li>
+        <li>Facilities: Study zones, digital resources, reference books</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="labsModal" class="modal">
+    <div class="modal-content">
+      <span class="close" data-close="labsModal">&times;</span>
+      <h2>🧪 Labs Information</h2>
+      <ul>
+        <li><b>Chemistry Lab</b> – Building 3, Ground Floor</li>
+        <li><b>Physics Lab</b> – Building 3, First Floor</li>
+        <li><b>Biology Lab</b> – Building 3, Second Floor</li>
+        <li><b>Lab1 – Lab5</b> – Building 1, Third Floor</li>
+        <li><b>Lab7</b> – Building 2, Fourth Floor</li>
+        <li><b>Lab8</b> – Building 3, Third Floor</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="home.js"></script>
+</body>
+</html>
